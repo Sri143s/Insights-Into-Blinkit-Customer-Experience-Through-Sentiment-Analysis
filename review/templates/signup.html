@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Blinkit Insights</title>
+    <link rel="stylesheet" href="{% static 'css/modern_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="nav-header">
+        <div class="container nav-container">
+            <a href="/" class="logo-link">
+                <span class="logo-text">BLINKIT<span class="logo-dot">.</span>INSIGHTS</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/">Index</a></li>
+                <li class="nav-item"><a href="/product/">Domains</a></li>
+                <!-- Dropdown for signup & signin pages -->
+                <li class="nav-item nav-item-dropdown">
+                    <a class="nav-btn">Account <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 4px;"></i></a>
+                    <ul class="dropdown-menu">
+                        {% if user.is_authenticated %}
+                            <li class="dropdown-item"><a href="/signout/"><i class="fa-solid fa-arrow-right-from-bracket" style="margin-right: 8px;"></i>Sign Out</a></li>
+                        {% else %}
+                            <li class="dropdown-item"><a href="/signin/"><i class="fa-solid fa-arrow-right-to-bracket" style="margin-right: 8px;"></i>Sign In</a></li>
+                            <li class="dropdown-item"><a href="/signup/"><i class="fa-solid fa-user-plus" style="margin-right: 8px;"></i>Sign Up</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sign Up Area -->
+    <main class="container">
+        <div class="auth-wrapper">
+            <div class="glass-card auth-card animate-fade-in">
+                <div class="auth-header">
+                    <h2>Register Account</h2>
+                    <p>Create a profile to access the real-time analyzer</p>
+                </div>
+
+                <form method="POST" autocomplete="on" class="auth-form">
+                    {% csrf_token %}
+
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-user-tag input-icon"></i>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                name="username" 
+                                required 
+                                placeholder="johndoe" 
+                                class="form-input"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                required 
+                                placeholder="John Doe" 
+                                class="form-input"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="number">Phone Number</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-phone input-icon"></i>
+                            <input 
+                                type="text" 
+                                id="number" 
+                                name="number" 
+                                required 
+                                maxlength="10" 
+                                placeholder="9876543210" 
+                                class="form-input"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="mail">Email ID</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input 
+                                type="email" 
+                                id="mail" 
+                                name="mail" 
+                                required 
+                                placeholder="john@company.com" 
+                                class="form-input"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-key input-icon"></i>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required 
+                                placeholder="••••••••" 
+                                class="form-input"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+                        <i class="fa-solid fa-user-plus"></i> Create Profile
+                    </button>
+                </form>
+
+                <!-- Django Messages system -->
+                {% if messages %}
+                <div style="margin-top: 20px;">
+                    {% for msg in messages %}
+                        <div class="alert-message {% if msg.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                            <i class="fa-solid {% if msg.tags == 'success' %}fa-circle-check{% else %}fa-circle-exclamation{% endif %}" style="margin-right: 8px;"></i>
+                            {{ msg }}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="auth-footer">
+                    Already registered? <a href="/signin/">Log In Here</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Blinkit Customer Experience Insights. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

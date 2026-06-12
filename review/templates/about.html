@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback Analytics - Blinkit Insights</title>
+    <link rel="stylesheet" href="{% static 'css/modern_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="nav-header">
+        <div class="container nav-container">
+            <a href="/" class="logo-link">
+                <span class="logo-text">BLINKIT<span class="logo-dot">.</span>INSIGHTS</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/Home/">Prediction</a></li>
+                <li class="nav-item active"><a href="/about/">Analytics</a></li>
+                <li class="nav-item"><a href="/notebook_raw/">Notebook</a></li>
+                <li class="nav-item"><a href="/signout/" class="nav-btn">Sign Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 60px; padding-bottom: 80px;">
+        <div class="section-header">
+            <h1 class="section-title">Exploratory Data Analytics & Model Metrics</h1>
+            <p class="section-desc">Visualizations derived during dataset preparation and comparative validation of NLP
+                models. Click any image to expand.</p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            <!-- 1. Word Cloud -->
+            <div class="glass-card gallery-card">
+                <div class="gallery-img-container">
+                    <img class="gallery-img" src="{% static 'images/product-single-1.png' %}" alt="Word Cloud Analysis">
+                </div>
+                <div class="gallery-info">
+                    <h3>Customer Word Cloud</h3>
+                    <p>Aggregated frequency distributions of common words found across positive and negative feedback,
+                        outlining key concern clusters.</p>
+                </div>
+            </div>
+
+            <!-- 2. Bar Plot -->
+            <div class="glass-card gallery-card">
+                <div class="gallery-img-container">
+                    <img class="gallery-img" src="{% static 'images/product-single-2.png' %}"
+                        alt="Sentiment Distributions">
+                </div>
+                <div class="gallery-info">
+                    <h3>Sentiment Distributions Bar Plot</h3>
+                    <p>Quantitative overview showcasing the volume distribution across Negative, Neutral, and Positive
+                        reviews in the dataset.</p>
+                </div>
+            </div>
+
+            <!-- 3. Pie Chart -->
+            <div class="glass-card gallery-card">
+                <div class="gallery-img-container">
+                    <img class="gallery-img" src="{% static 'images/product-single-3.png' %}"
+                        alt="Pie Distribution Graph">
+                </div>
+                <div class="gallery-info">
+                    <h3>Pie Share Analysis</h3>
+                    <p>Percentage contribution breakdown highlighting segment distributions of customer satisfaction
+                        indices.</p>
+                </div>
+            </div>
+
+            <!-- 4. Violin Graph -->
+            <div class="glass-card gallery-card">
+                <div class="gallery-img-container">
+                    <img class="gallery-img" src="{% static 'images/product-single-4.png' %}"
+                        alt="Violin Distribution Plot">
+                </div>
+                <div class="gallery-info">
+                    <h3>Review Word Length Violin Graph</h3>
+                    <p>Detailed density distribution curves showing the correlation of text character counts across
+                        different sentiment classes.</p>
+                </div>
+            </div>
+
+            <!-- 5. Accuracy Comparison -->
+            <div class="glass-card gallery-card" style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto;">
+                <div class="gallery-img-container">
+                    <img class="gallery-img" src="{% static 'images/product-single-5.png' %}"
+                        alt="Accuracy Evaluation Metrics">
+                </div>
+                <div class="gallery-info">
+                    <h3>Classifier Accuracy Comparison</h3>
+                    <p>Benchmark assessment outlining cross-validation scores for Logistic Regression, Naive Bayes,
+                        Bi-LSTM, and GRU classifiers.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal Overlay -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">&times;</button>
+            <img src="" alt="Expanded Visual" class="lightbox-img" id="lightbox-img">
+            <div class="lightbox-title" id="lightbox-title">Visual Title</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Blinkit Customer Experience Insights. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const closeBtn = document.getElementById('lightbox-close');
+
+            document.querySelectorAll('.gallery-img-container').forEach(container => {
+                container.addEventListener('click', () => {
+                    const img = container.querySelector('.gallery-img');
+                    const titleText = container.closest('.gallery-card').querySelector('h3').textContent;
+                    lightboxImg.src = img.src;
+                    lightboxTitle.textContent = titleText;
+                    lightbox.classList.add('active');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    lightbox.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

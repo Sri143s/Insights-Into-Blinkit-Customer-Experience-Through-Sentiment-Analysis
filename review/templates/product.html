@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Domains - Blinkit Insights</title>
+    <link rel="stylesheet" href="{% static 'css/modern_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="nav-header">
+        <div class="container nav-container">
+            <a href="/" class="logo-link">
+                <span class="logo-text">BLINKIT<span class="logo-dot">.</span>INSIGHTS</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/">Index</a></li>
+                <li class="nav-item active"><a href="/product/">Domains</a></li>
+                <!-- Dropdown for signup & signin pages -->
+                <li class="nav-item nav-item-dropdown">
+                    <a class="nav-btn">Account <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 4px;"></i></a>
+                    <ul class="dropdown-menu">
+                        {% if user.is_authenticated %}
+                            <li class="dropdown-item"><a href="/signout/"><i class="fa-solid fa-arrow-right-from-bracket" style="margin-right: 8px;"></i>Sign Out</a></li>
+                        {% else %}
+                            <li class="dropdown-item"><a href="/signin/"><i class="fa-solid fa-arrow-right-to-bracket" style="margin-right: 8px;"></i>Sign In</a></li>
+                            <li class="dropdown-item"><a href="/signup/"><i class="fa-solid fa-user-plus" style="margin-right: 8px;"></i>Sign Up</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 60px; padding-bottom: 80px;">
+        <div class="section-header">
+            <h1 class="section-title">Technological Domains</h1>
+            <p class="section-desc">The primary focus areas utilized to build customer experience analytics and machine learning solutions.</p>
+        </div>
+
+        <div class="domain-grid">
+            <!-- 1. Machine Learning -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container" style="background-image: url('{% static 'images/product-1.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info">
+                    <h3>Machine Learning</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Supervised algorithms for parsing categorical variables, predicting confidence scores, and processing sparse tabular datasets.</p>
+                </div>
+            </div>
+
+            <!-- 2. Deep Learning -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container" style="background-image: url('{% static 'images/product-2.png' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info">
+                    <h3>Deep Learning</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Utilizing Recurrent Neural Networks (RNNs, LSTM, GRU) to capture complex long-term dependencies in sequential review texts.</p>
+                </div>
+            </div>
+
+            <!-- 3. NLP -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container" style="background-image: url('{% static 'images/product-3.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info">
+                    <h3>Natural Language Processing</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Tokenization, stopword extraction, lemmatization, and TF-IDF numerical mapping to evaluate textual sentiments.</p>
+                </div>
+            </div>
+
+            <!-- 4. Blockchain -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container" style="background-image: url('{% static 'images/product-4.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info">
+                    <h3>Blockchain Ledger</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Distributed ledger models ensuring decentralization, immutable database storage of reviews, and user transaction security.</p>
+                </div>
+            </div>
+
+            <!-- 5. Cloud Computing -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container" style="background-image: url('{% static 'images/product-5.png' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info">
+                    <h3>Cloud Infrastructure</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Serverless model APIs, microservice containers, and distributed clusters for running deep learning inferences dynamically.</p>
+                </div>
+            </div>
+
+            <!-- 6. Cyber Security -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container" style="background-image: url('{% static 'images/product-6.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info">
+                    <h3>Cyber Security</h3>
+                    <p style="color: var(--text-muted); font-size: 14px;">Secure user authentication pipelines, data encryption standards, and injection mitigation measures protecting API endpoints.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Blinkit Customer Experience Insights. All Rights Reserved.</p>
+            <ul class="footer-socials">
+                <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-linkedin"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-github"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>

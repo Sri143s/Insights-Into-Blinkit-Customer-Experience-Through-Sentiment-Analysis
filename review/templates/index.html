@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Sentiment Insights - Modern Customer Experience Platform</title>
+    <link rel="stylesheet" href="{% static 'css/modern_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="nav-header">
+        <div class="container nav-container">
+            <a href="/" class="logo-link">
+                <span class="logo-text">BLINKIT<span class="logo-dot">.</span>INSIGHTS</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="/">Index</a></li>
+                <li class="nav-item"><a href="/product/">Domains</a></li>
+                <!-- Dropdown for signup & signin pages -->
+                <li class="nav-item nav-item-dropdown">
+                    <a class="nav-btn">Account <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 4px;"></i></a>
+                    <ul class="dropdown-menu">
+                        {% if user.is_authenticated %}
+                            <li class="dropdown-item"><a href="/signout/"><i class="fa-solid fa-arrow-right-from-bracket" style="margin-right: 8px;"></i>Sign Out</a></li>
+                        {% else %}
+                            <li class="dropdown-item"><a href="/signin/"><i class="fa-solid fa-arrow-right-to-bracket" style="margin-right: 8px;"></i>Sign In</a></li>
+                            <li class="dropdown-item"><a href="/signup/"><i class="fa-solid fa-user-plus" style="margin-right: 8px;"></i>Sign Up</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-gradient"></div>
+        <div class="container">
+            <h1 class="hero-title">Insights Into Blinkit Customer Experience <br>Through Sentiment Analysis</h1>
+            <p class="hero-subtitle">
+                Unlock actionable intelligence from raw customer reviews. Leveraging natural language processing and advanced deep learning to categorize and score customer sentiment in real-time.
+            </p>
+            <div class="cta-group">
+                <a href="/Home/" class="btn-primary">
+                    <i class="fa-solid fa-chart-line"></i> Open Real-Time Analyzer
+                </a>
+                <a href="/about/" class="btn-secondary">
+                    <i class="fa-solid fa-images"></i> View Dataset EDA
+                </a>
+            </div>
+
+            <!-- Stats Overview Cards -->
+            <div class="metrics-grid">
+                <div class="glass-card metric-card">
+                    <div class="metric-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Inference Speed</h4>
+                        <div class="value">&lt; 10ms</div>
+                    </div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Model Accuracy</h4>
+                        <div class="value">94.2%</div>
+                    </div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h4>Processed Reviews</h4>
+                        <div class="value">2,500+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture / Feature Stack Section -->
+    <section style="padding: 60px 0 100px 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Core Technology Stack</h2>
+                <p class="section-desc">Our sentiment analysis framework integrates high-performance text classification models with a secure, responsive dashboard.</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- NLP Card -->
+                <div class="glass-card feature-card">
+                    <h3 class="feature-title">
+                        <i class="fa-solid fa-brain" style="color: var(--brand-primary);"></i>
+                        Natural Language Processing
+                    </h3>
+                    <p class="feature-desc">
+                        Utilizes modern text vectorization (TF-IDF) coupled with trained classifiers (Logistic Regression and Bi-LSTM / Bi-GRU) to evaluate semantic valence, intent, and customer emotional tone.
+                    </p>
+                </div>
+
+                <!-- Django Card -->
+                <div class="glass-card feature-card">
+                    <h3 class="feature-title">
+                        <i class="fa-solid fa-server" style="color: #60a5fa;"></i>
+                        Django Backend Framework
+                    </h3>
+                    <p class="feature-desc">
+                        Provides a highly secure, scalable, and responsive structure. Django handles user authentication, session data, secure CSRF management, and serving prediction models cleanly.
+                    </p>
+                </div>
+
+                <!-- Python Card -->
+                <div class="glass-card feature-card">
+                    <h3 class="feature-title">
+                        <i class="fa-brands fa-python" style="color: #34d399;"></i>
+                        Python Machine Learning
+                    </h3>
+                    <p class="feature-desc">
+                        Built completely using the PyData stack (scikit-learn, numpy, pandas, and nltk), enabling reliable pipelines from model training to production inference and category mapping.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Domains Section -->
+    <section style="padding: 0 0 100px 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Application Domains</h2>
+                <p class="section-desc">Exploring how the technologies converge to build secure, intelligent analytics systems.</p>
+            </div>
+            
+            <div class="domain-grid">
+                <!-- ML -->
+                <div class="glass-card domain-card" style="padding: 0;">
+                    <div class="domain-image-container" style="background-image: url('{% static 'images/product-1.jpg' %}');">
+                        <div class="domain-overlay"></div>
+                    </div>
+                    <div class="domain-info" style="text-align: left;">
+                        <h3 style="font-size: 18px; color: #fff;">Machine Learning</h3>
+                        <p style="color: var(--text-muted); font-size: 13px;">Applying vector transformations and classification matrices to parse textual content representations.</p>
+                    </div>
+                </div>
+                <!-- DL -->
+                <div class="glass-card domain-card" style="padding: 0;">
+                    <div class="domain-image-container" style="background-image: url('{% static 'images/product-2.png' %}');">
+                        <div class="domain-overlay"></div>
+                    </div>
+                    <div class="domain-info" style="text-align: left;">
+                        <h3 style="font-size: 18px; color: #fff;">Deep Learning</h3>
+                        <p style="color: var(--text-muted); font-size: 13px;">Capturing context sequences in review sentences through sequential LSTM and GRU model architectures.</p>
+                    </div>
+                </div>
+                <!-- NLP -->
+                <div class="glass-card domain-card" style="padding: 0;">
+                    <div class="domain-image-container" style="background-image: url('{% static 'images/product-3.jpg' %}');">
+                        <div class="domain-overlay"></div>
+                    </div>
+                    <div class="domain-info" style="text-align: left;">
+                        <h3 style="font-size: 18px; color: #fff;">Natural Language Processing</h3>
+                        <p style="color: var(--text-muted); font-size: 13px;">Pre-processing textual structures through stopword filters and frequency matrix distributions.</p>
+                    </div>
+                </div>
+                <!-- Blockchain -->
+                <div class="glass-card domain-card" style="padding: 0;">
+                    <div class="domain-image-container" style="background-image: url('{% static 'images/product-4.jpg' %}');">
+                        <div class="domain-overlay"></div>
+                    </div>
+                    <div class="domain-info" style="text-align: left;">
+                        <h3 style="font-size: 18px; color: #fff;">Blockchain</h3>
+                        <p style="color: var(--text-muted); font-size: 13px;">Designing structures for decentralization and immutable records of customer experience logs.</p>
+                    </div>
+                </div>
+                <!-- Cloud -->
+                <div class="glass-card domain-card" style="padding: 0;">
+                    <div class="domain-image-container" style="background-image: url('{% static 'images/product-5.png' %}');">
+                        <div class="domain-overlay"></div>
+                    </div>
+                    <div class="domain-info" style="text-align: left;">
+                        <h3 style="font-size: 18px; color: #fff;">Cloud Infrastructure</h3>
+                        <p style="color: var(--text-muted); font-size: 13px;">Deploying models onto responsive distributed networks to enable fast API inference processing.</p>
+                    </div>
+                </div>
+                <!-- Cyber Security -->
+                <div class="glass-card domain-card" style="padding: 0;">
+                    <div class="domain-image-container" style="background-image: url('{% static 'images/product-6.jpg' %}');">
+                        <div class="domain-overlay"></div>
+                    </div>
+                    <div class="domain-info" style="text-align: left;">
+                        <h3 style="font-size: 18px; color: #fff;">Cyber Security</h3>
+                        <p style="color: var(--text-muted); font-size: 13px;">Safeguarding request paths and database models to prevent access compromises and injection threats.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Blinkit Customer Experience Insights. All Rights Reserved.</p>
+            <ul class="footer-socials">
+                <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-linkedin"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-github"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>

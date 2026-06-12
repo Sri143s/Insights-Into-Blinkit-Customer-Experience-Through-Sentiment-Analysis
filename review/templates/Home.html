@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Sentiment Prediction - Blinkit Insights</title>
+    <link rel="stylesheet" href="{% static 'css/modern_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="nav-header">
+        <div class="container nav-container">
+            <a href="/" class="logo-link">
+                <span class="logo-text">BLINKIT<span class="logo-dot">.</span>INSIGHTS</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item active"><a href="/Home/">Prediction</a></li>
+                <li class="nav-item"><a href="/about/">Analytics</a></li>
+                <li class="nav-item"><a href="/notebook_raw/">Notebook</a></li>
+                <li class="nav-item"><a href="/signout/" class="nav-btn">Sign Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 60px; padding-bottom: 80px;">
+        <div class="section-header">
+            <h1 class="section-title">Sentiment Prediction Dashboard</h1>
+            <p class="section-desc">Analyze raw customer feedback below using our trained Bi-LSTM NLP classifier. The
+                results will be printed on the summary dashboard.</p>
+        </div>
+
+        <!-- Analyzer Input Area -->
+        <div class="glass-card" style="max-width: 760px; margin: 0 auto 60px auto;">
+            <h3 style="margin-bottom: 16px;">Analyze Customer Review</h3>
+            <form method="POST" action="{% url 'Home' %}">
+                {% csrf_token %}
+                <div class="textarea-container">
+                    <textarea id="message-input" name="message"
+                        placeholder="Type customer review here (e.g., 'The order was delivered in 10 mins! The fruits were super fresh and crisp')..."
+                        class="custom-textarea" maxlength="1000" required></textarea>
+                    <div class="char-counter"><span id="char-count">0</span> / 1000</div>
+                </div>
+                <div class="submit-container" style="justify-content: flex-end;">
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Process Prediction
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Merged Content: Core Technology Stack -->
+        <div class="section-header" style="margin-top: 40px; margin-bottom: 32px;">
+            <h2 class="section-title" style="font-size: 28px;">Core Technology Stack</h2>
+            <p class="section-desc">Our sentiment analysis framework integrates high-performance text classification
+                models with a secure, responsive dashboard.</p>
+        </div>
+
+        <div class="features-grid" style="margin-bottom: 60px;">
+            <!-- NLP Card -->
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">
+                    <i class="fa-solid fa-brain" style="color: var(--brand-primary);"></i>
+                    Natural Language Processing
+                </h3>
+                <p class="feature-desc">
+                    Utilizes modern text vectorization (TF-IDF) coupled with trained classifiers (Logistic Regression
+                    and Bi-LSTM / Bi-GRU) to evaluate semantic valence, intent, and customer emotional tone.
+                </p>
+            </div>
+
+            <!-- Django Card -->
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">
+                    <i class="fa-solid fa-server" style="color: #60a5fa;"></i>
+                    Django Backend Framework
+                </h3>
+                <p class="feature-desc">
+                    Provides a highly secure, scalable, and responsive structure. Django handles user authentication,
+                    session data, secure CSRF management, and serving prediction models cleanly.
+                </p>
+            </div>
+
+            <!-- Python Card -->
+            <div class="glass-card feature-card">
+                <h3 class="feature-title">
+                    <i class="fa-brands fa-python" style="color: #34d399;"></i>
+                    Python Machine Learning
+                </h3>
+                <p class="feature-desc">
+                    Built completely using the PyData stack (scikit-learn, numpy, pandas, and nltk), enabling reliable
+                    pipelines from model training to production inference and category mapping.
+                </p>
+            </div>
+        </div>
+
+        <!-- Merged Content: Project Application Domains -->
+        <div class="section-header" style="margin-bottom: 32px;">
+            <h2 class="section-title" style="font-size: 28px;">Application Domains</h2>
+            <p class="section-desc">Exploring how the technologies converge to build secure, intelligent analytics
+                systems.</p>
+        </div>
+
+        <div class="domain-grid">
+            <!-- ML -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container"
+                    style="background-image: url('{% static 'images/product-1.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info" style="text-align: left;">
+                    <h3>Machine Learning</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Applying vector transformations and
+                        classification matrices to parse textual content representations.</p>
+                </div>
+            </div>
+            <!-- DL -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container"
+                    style="background-image: url('{% static 'images/product-2.png' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info" style="text-align: left;">
+                    <h3>Deep Learning</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Capturing context sequences in review
+                        sentences through sequential LSTM and GRU model architectures.</p>
+                </div>
+            </div>
+            <!-- NLP -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container"
+                    style="background-image: url('{% static 'images/product-3.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info" style="text-align: left;">
+                    <h3>Natural Language Processing</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Pre-processing textual structures through
+                        stopword filters and frequency matrix distributions.</p>
+                </div>
+            </div>
+            <!-- Blockchain -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container"
+                    style="background-image: url('{% static 'images/product-4.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info" style="text-align: left;">
+                    <h3>Blockchain</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Designing structures for decentralization and
+                        immutable records of customer experience logs.</p>
+                </div>
+            </div>
+            <!-- Cloud -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container"
+                    style="background-image: url('{% static 'images/product-5.png' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info" style="text-align: left;">
+                    <h3>Cloud Infrastructure</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Deploying models onto responsive distributed
+                        networks to enable fast API inference processing.</p>
+                </div>
+            </div>
+            <!-- Cyber Security -->
+            <div class="glass-card domain-card">
+                <div class="domain-image-container"
+                    style="background-image: url('{% static 'images/product-6.jpg' %}');">
+                    <div class="domain-overlay"></div>
+                </div>
+                <div class="domain-info" style="text-align: left;">
+                    <h3>Cyber Security</h3>
+                    <p style="color: var(--text-muted); font-size: 13px;">Safeguarding request paths and database models
+                        to prevent access compromises and injection threats.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Blinkit Customer Experience Insights. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Text area word counter -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const messageInput = document.getElementById('message-input');
+            const charCount = document.getElementById('char-count');
+
+            messageInput.addEventListener('input', () => {
+                charCount.textContent = messageInput.value.length;
+            });
+        });
+    </script>
+</body>
+
+</html>

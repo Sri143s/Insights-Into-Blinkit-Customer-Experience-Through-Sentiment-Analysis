@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - Blinkit Insights</title>
+    <link rel="stylesheet" href="{% static 'css/modern_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="nav-header">
+        <div class="container nav-container">
+            <a href="/" class="logo-link">
+                <span class="logo-text">BLINKIT<span class="logo-dot">.</span>INSIGHTS</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/Home/">Prediction</a></li>
+                <li class="nav-item"><a href="/about/">Analytics</a></li>
+                <li class="nav-item"><a href="/it/">Notebook</a></li>
+                <li class="nav-item"><a href="/signout/" class="nav-btn">Sign Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 60px; padding-bottom: 80px; max-width: 850px;">
+        <div class="section-header">
+            <h1 class="section-title" style="font-size: 38px;">Analysis Result Summary</h1>
+        </div>
+
+        <div class="glass-card" style="margin-top: 20px; padding: 40px;">
+            <div class="sentiment-badge-wrapper" style="padding-bottom: 24px; margin-bottom: 32px;">
+                <div>
+                    <span class="sentiment-title" style="font-size: 14px; letter-spacing: 0.05em;">Predicted Sentiment</span>
+                    <h2 style="color: #fff; margin-top: 6px; font-size: 32px; font-weight: 800;">{{ sentiment }}</h2>
+                </div>
+                <div class="sentiment-badge {% if sentiment == 'Positive' %}positive{% elif sentiment == 'Negative' %}negative{% else %}neutral{% endif %}" style="padding: 10px 24px; font-size: 18px; border-radius: 24px;">
+                    <i class="fa-solid {% if sentiment == 'Positive' %}fa-circle-check{% elif sentiment == 'Negative' %}fa-triangle-exclamation{% else %}fa-circle-minus{% endif %}"></i>
+                    <span>{{ sentiment }}</span>
+                </div>
+            </div>
+
+            <!-- Details List -->
+            <div class="details-list" style="gap: 16px;">
+                <div class="detail-item" style="padding: 16px 0;">
+                    <span class="detail-label" style="font-size: 16px;">Input Text Feedback</span>
+                    <span class="detail-value" style="font-weight: 500; font-size: 18px; line-height: 1.6; text-align: right; max-width: 70%; word-break: break-word; color: #f3f4f6; font-style: italic;">"{{ review_text }}"</span>
+                </div>
+                <div class="detail-item" style="padding: 16px 0;">
+                    <span class="detail-label" style="font-size: 16px;">Model Confidence Score</span>
+                    <span class="detail-value" style="color: var(--brand-primary); font-size: 18px; font-weight: 700;">{{ confidence }}</span>
+                </div>
+                <div class="detail-item" style="padding: 16px 0;">
+                    <span class="detail-label" style="font-size: 16px;">Predicted Concern Category</span>
+                    <span class="detail-value category-badge" style="font-size: 15px; padding: 6px 14px; border-radius: 8px;">{{ category }}</span>
+                </div>
+                <div class="detail-item" style="padding: 16px 0;">
+                    <span class="detail-label" style="font-size: 16px;">Analysis Classifier Engine</span>
+                    <span class="detail-value" style="color: #60a5fa; font-size: 16px;">{{ model_name }}</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <a href="/Home/" class="btn-primary" style="padding: 16px 32px; font-size: 16px;">
+                    <i class="fa-solid fa-arrow-left"></i> Run Another Prediction
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Blinkit Customer Experience Insights. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

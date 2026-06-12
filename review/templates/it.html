@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook - Blinkit Insights</title>
+    <link rel="stylesheet" href="{% static 'css/modern_dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+
+    <!-- Header / Navbar -->
+    <nav class="nav-header">
+        <div class="container nav-container">
+            <a href="/" class="logo-link">
+                <span class="logo-text">BLINKIT<span class="logo-dot">.</span>INSIGHTS</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/Home/">Prediction</a></li>
+                <li class="nav-item"><a href="/about/">Analytics</a></li>
+                <li class="nav-item active"><a href="/it/">Notebook</a></li>
+                <li class="nav-item"><a href="/signout/" class="nav-btn">Sign Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content (Iframe notebook container) -->
+    <main class="container" style="flex: 1; padding-top: 32px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1 style="font-size: 28px; color: #fff;">Sentiment Model Training Notebook</h1>
+                <p style="color: var(--text-muted); font-size: 14px;">Interactive analysis step-by-step pipeline exported directly from Jupyter.</p>
+            </div>
+            <a href="/notebook-raw/" target="_blank" class="btn-secondary" style="padding: 10px 18px; font-size: 14px;">
+                <i class="fa-solid fa-up-right-from-square"></i> Open Raw in New Tab
+            </a>
+        </div>
+
+        <div class="glass-card notebook-card" style="flex: 1;">
+            <iframe src="/notebook-raw/" class="notebook-iframe" title="Jupyter Analysis Notebook"></iframe>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer" style="margin-top: 0;">
+        <div class="container">
+            <p>&copy; 2026 Blinkit Customer Experience Insights. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
